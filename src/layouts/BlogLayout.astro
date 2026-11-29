@@ -119,7 +119,7 @@ const { description = "Arhan's Blog", pubDate, private: private_, minutesRead, t
       }
     </div>
     {
-      pubDate && !import.meta.env.DEV && (
+      pubDate && !private_ && !import.meta.env.DEV && (
         <script
           is:inline
           src="https://giscus.app/client.js"
@@ -230,9 +230,5 @@ const { description = "Arhan's Blog", pubDate, private: private_, minutesRead, t
 
   table td {
     padding: 0.1em 1.25em;
-  }
-
-  #blog-body > :first-child {
-    margin-block-start: 1.5em;
   }
 </style>
