@@ -1,10 +1,19 @@
 // Must match `transition:name` on the post <h1> in BlogLayout.astro.
 const NAME = "post-title";
+// Gives the incoming title a different name so it fades in place instead of morphing.
+const NAME_IN = "post-title-in";
 const NAMED_LINK = 'a[data-post][style*="view-transition-name"]';
+const TITLE = `${NAMED_LINK}, h1[data-post]`;
 let listScroll = 0;
+let sourceOnScreen = true;
 
-function nameTitle(el: HTMLElement | null | undefined) {
-  el?.style.setProperty("view-transition-name", NAME);
+function nameTitle(el: HTMLElement | null | undefined, name = NAME) {
+  el?.style.setProperty("view-transition-name", name);
+}
+
+function onScreen(el: Element) {
+  const { top, bottom } = el.getBoundingClientRect();
+  return bottom > 0 && top < innerHeight;
 }
 
 // List -> post: name only the clicked link so every other title swaps instantly.
@@ -19,24 +28,28 @@ document.addEventListener("click", (e) => {
   listScroll = document.getElementById("flex-wrapper")!.scrollTop;
 });
 
-// Post -> list: name only the incoming link for the post being left.
 document.addEventListener("astro:before-swap", (e) => {
-  const slug = document.querySelector<HTMLElement>("h1[data-post]")?.dataset
-    .post;
+  const source = document.querySelector(TITLE);
+  if (source) sourceOnScreen = onScreen(source);
+
+  // Post -> list: name only the incoming link for the post being left.
+  const slug =
+    document.querySelector<HTMLElement>("h1[data-post]")?.dataset.post;
   if (slug) {
     nameTitle(
       e.newDocument.querySelector<HTMLElement>(
-        `a[data-post="${CSS.escape(slug)}"]`
-      )
+        `a[data-post="${CSS.escape(slug)}"]`,
+      ),
     );
   }
 });
 
-// The incoming list starts at the top; scroll it back so the title morphs to
-// where it was clicked.
 document.addEventListener("astro:after-swap", () => {
-  const link = document.querySelector(NAMED_LINK);
-  if (!link) return;
-  document.getElementById("flex-wrapper")!.scrollTop = listScroll;
-  link.scrollIntoView({ block: "nearest" });
+  // The incoming list starts at the top; scroll it back so the title morphs to
+  // where it was clicked.
+  if (document.querySelector(NAMED_LINK)) {
+    document.getElementById("flex-wrapper")!.scrollTop = listScroll;
+  }
+  const dest = document.querySelector<HTMLElement>(TITLE);
+  if (dest && !(sourceOnScreen && onScreen(dest))) nameTitle(dest, NAME_IN);
 });
