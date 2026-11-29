@@ -5,6 +5,28 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { loadRenderers } from "astro:container";
 import sanitizeHtml from "sanitize-html";
+import * as cheerio from "cheerio";
+
+// Shiki's colors and diff markers are CSS-only, so flatten each code block into
+// a plain `<pre><code>`, as a `diff` block when it has diff lines.
+function flattenCodeBlocks(html: string) {
+  const $ = cheerio.load(html, null, false);
+  $("pre.astro-code").each((_, pre) => {
+    const isDiff = $(pre).hasClass("has-diff");
+    const text = $(pre)
+      .find(".line")
+      .map((_, line) => {
+        let marker = isDiff ? " " : "";
+        if ($(line).hasClass("add")) marker = "+";
+        if ($(line).hasClass("remove")) marker = "-";
+        return marker + $(line).text();
+      })
+      .get()
+      .join("\n");
+    $(pre).replaceWith($("<pre>").append($("<code>").text(text)));
+  });
+  return $.html();
+}
 
 export async function GET(context: { site: URL }) {
   const renderers = await loadRenderers([getMDXRenderer()]);
@@ -22,7 +44,8 @@ export async function GET(context: { site: URL }) {
   let items = [];
   for (let blog of publishedBlogs) {
     let { Content } = await render(blog);
-    let content = sanitizeHtml(await container.renderToString(Content), {
+    let html = flattenCodeBlocks(await container.renderToString(Content));
+    let content = sanitizeHtml(html, {
       allowedTags: sanitizeHtml.defaults.allowedTags.concat([
         "img",
         "picture",
