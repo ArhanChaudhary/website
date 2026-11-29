@@ -10,7 +10,10 @@ export async function GET(context: { site: URL }) {
   const renderers = await loadRenderers([getMDXRenderer()]);
   const container = await AstroContainer.create({ renderers });
   const publishedBlogs = (
-    await getCollection("blog", ({ data: { pubDate } }) => pubDate)
+    await getCollection(
+      "blog",
+      ({ data: { pubDate, private: private_ } }) => pubDate && !private_,
+    )
   ).sort(
     (a, b) =>
       // biome-ignore lint/style/noNonNullAssertion: <explanation>

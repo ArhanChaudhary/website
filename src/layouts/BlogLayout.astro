@@ -3,6 +3,7 @@ import Layout from "./Layout.astro";
 import RedditSVG from "../assets/blog/reddit.svg";
 import LobstersSVG from "../assets/blog/lobsters.svg";
 import HackernewsSVG from "../assets/blog/hackernews.svg";
+import Aside from "../components/Aside.astro";
 import { ClientRouter } from "astro:transitions";
 import { mySlugify } from "../lib/utils";
 
@@ -11,12 +12,13 @@ interface Props {
   description?: string;
   minutesRead: string,
   pubDate?: Date;
+  private?: boolean,
   lobsters?: string;
   hackernews?: string;
   reddit?: string;
 }
 
-const { description = "Arhan's Blog", pubDate, minutesRead, title, lobsters, hackernews, reddit } = Astro.props;
+const { description = "Arhan's Blog", pubDate, private: private_, minutesRead, title, lobsters, hackernews, reddit } = Astro.props;
 ---
 
 <Layout {title} description={description} sshUser="blog" homeToBlog={true}>
@@ -92,6 +94,13 @@ const { description = "Arhan's Blog", pubDate, minutesRead, title, lobsters, hac
     </p>
     <hr />
     <div class="offwhite" id="blog-body">
+      {
+        private_ && (
+          <Aside collapse={false}>
+           This is a hidden blog post that is only accessible through this direct URL.
+          </Aside>
+        )
+      }
       <slot />
       {
         !import.meta.env.DEV &&
@@ -212,5 +221,9 @@ const { description = "Arhan's Blog", pubDate, minutesRead, title, lobsters, hac
 
   table td {
     padding: 0.1em 1.25em;
+  }
+  
+  #blog-body > :first-child {
+    margin-block-start: 1.5em;
   }
 </style>

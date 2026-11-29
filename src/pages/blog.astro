@@ -9,7 +9,7 @@ import { getCollection } from "astro:content";
 
 const publishedBlogs = await getCollection(
   "blog",
-  ({ data: { pubDate } }) => import.meta.env.DEV || pubDate
+  ({ data: { pubDate, private: private_ } }) => import.meta.env.DEV || (pubDate && !private_)
 );
 
 const publishedBlogsWithReadTime = await Promise.all(
@@ -50,6 +50,7 @@ const publishedBlogsWithReadTime = await Promise.all(
             colorDotRed={(publishedBlogs.length - i) % 2 === 1}
             first={i === 0}
             last={i === publishedBlogs.length - 1}
+            private={publishedBlog.data.private}
           />
         ))
     }

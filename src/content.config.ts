@@ -12,6 +12,7 @@ const blogCollection = defineCollection({
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
       .optional(),
     pubDate: z.coerce.date().optional(),
+    private: z.boolean().optional(),
     description: z.string().optional(),
     reddit: z.url().optional(),
     lobsters: z.url().optional(),

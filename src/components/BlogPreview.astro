@@ -10,8 +10,9 @@ interface Props {
   colorDotRed: boolean;
   first: boolean;
   last: boolean;
+  private?: boolean;
 }
-const { pubDate, title, url, colorDotRed, first, last, minutesRead } =
+const { pubDate, title, url, colorDotRed, first, last, minutesRead, private: private_ } =
   Astro.props;
 if (
   pubDate &&
@@ -26,7 +27,7 @@ if (
     >{pubDate === undefined && "PREVIEW"}</span
   >
   <span class:list={["boop", { lb: !colorDotRed, lr: colorDotRed }]}></span>
-  <a href={url} class="white-link" data-post={mySlugify(title)}>{title}</a>
+  <a href={url} class="white-link" data-post={mySlugify(title)}>{private_ && "[PRIVATE] "}{title}</a>
   <div class="reading-time">{minutesRead}</div>
   <div class:list={["timeline-1", { first, last }]}></div>
   <div class:list={["timeline-2", { first, last }]}></div>
