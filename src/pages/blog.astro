@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { decodeFilePath1, mySlugify } from "../lib/utils";
 import fs from "node:fs";
 import { render } from "astro:content"
@@ -23,6 +24,7 @@ const publishedBlogsWithReadTime = await Promise.all(
 ---
 
 <Layout title="Arhan's Blog" sshUser="blog">
+  <ClientRouter />
   <div id="max-width-wrapper" class="input-mono">
     <h1>My blog</h1>
     {
@@ -52,16 +54,20 @@ const publishedBlogsWithReadTime = await Promise.all(
         ))
     }
     <script>
-      const parents = document.querySelectorAll("[data-date]")!;
-      for (let parent of parents) {
-        parent.textContent = new Date(
-          +parent.getAttribute("data-date")!
-        ).toLocaleDateString("en-US", {
-          year: "2-digit",
-          month: "numeric",
-          day: "numeric",
-        });
-      }
+      import "../lib/titleTransition";
+
+      document.addEventListener("astro:page-load", () => {
+        const parents = document.querySelectorAll(".pub-date[data-date]");
+        for (let parent of parents) {
+          parent.textContent = new Date(
+            +parent.getAttribute("data-date")!
+          ).toLocaleDateString("en-US", {
+            year: "2-digit",
+            month: "numeric",
+            day: "numeric",
+          });
+        }
+      });
     </script>
   </div>
 </Layout>

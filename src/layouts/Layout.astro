@@ -32,7 +32,7 @@ const highlightIndex = sshUsers.indexOf(sshUser);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:name="root" transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta property="og:url" content={`https://arhan.sh${Astro.url.pathname}`} />
@@ -78,20 +78,21 @@ const highlightIndex = sshUsers.indexOf(sshUser);
         <div></div>
       </label>
       <script>
-        let overlay = document.getElementById("content-image-overlay")!;
-        let overlayImg = overlay.firstElementChild!;
-        overlay.addEventListener("click", () => {
-          overlay.style.display = "none";
-        });
-        for (let img of document.querySelectorAll<HTMLImageElement>(
-          ".content-image-positioner img"
-        )) {
-          img.addEventListener("click", () => {
+        document.addEventListener("click", (e) => {
+          let overlay = document.getElementById("content-image-overlay")!;
+          let overlayImg = overlay.firstElementChild!;
+          let target = e.target as Element;
+          let img = target.closest<HTMLImageElement>(
+            ".content-image-positioner img"
+          );
+          if (img) {
             overlay.style.display = "flex";
             overlayImg.setAttribute("src", img.src);
             overlayImg.setAttribute("alt", img.alt);
-          });
-        }
+          } else if (overlay.contains(target)) {
+            overlay.style.display = "none";
+          }
+        });
       </script>
       <main>
         <slot class="slot" />
@@ -405,6 +406,24 @@ const highlightIndex = sshUsers.indexOf(sshUser);
 
   * {
     box-sizing: border-box;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  // [data-astro-transition] is only set while a client navigation runs.
+  // The morphing title is excluded; it has its own animation.
+  @media (prefers-reduced-motion: no-preference) {
+    [data-astro-transition] #max-width-wrapper > :not(h1[data-post]) {
+      animation: fade-in 0.3s ease-out;
+    }
+  }
+
+  ::view-transition-group(post-title) {
+    animation-duration: 0.3s;
   }
 
   html {

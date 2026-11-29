@@ -3,6 +3,8 @@ import Layout from "./Layout.astro";
 import RedditSVG from "../assets/blog/reddit.svg";
 import LobstersSVG from "../assets/blog/lobsters.svg";
 import HackernewsSVG from "../assets/blog/hackernews.svg";
+import { ClientRouter } from "astro:transitions";
+import { mySlugify } from "../lib/utils";
 
 interface Props {
   title: string;
@@ -18,28 +20,34 @@ const { description = "Arhan's Blog", pubDate, minutesRead, title, lobsters, hac
 ---
 
 <Layout {title} description={description} sshUser="blog" homeToBlog={true}>
-  <script is:inline>
-    (() => {
+  <ClientRouter />
+  <script>
+    import "../lib/titleTransition";
+
+    document.addEventListener("astro:page-load", () => {
+      if (!document.querySelector("h1[data-post]")) return;
       const key = "blog-scroll-position:" + location.pathname;
-      const flexWrapper = document.getElementById("flex-wrapper");
+      const flexWrapper = document.getElementById("flex-wrapper")!;
       const restore = () => {
-        const saved = parseFloat(sessionStorage.getItem(key));
+        const saved = parseFloat(sessionStorage.getItem(key)!);
         if (!isNaN(saved)) {
           flexWrapper.scrollTo(0, saved);
         }
       };
-      document.addEventListener("DOMContentLoaded", restore);
+      restore();
       // Layout is final only after load; saving earlier would persist a clamped position
-      window.addEventListener("load", () => {
+      const onLoad = () => {
         restore();
         flexWrapper.addEventListener("scroll", () => {
-          sessionStorage.setItem(key, flexWrapper.scrollTop);
+          sessionStorage.setItem(key, String(flexWrapper.scrollTop));
         }, { passive: true });
-      });
-    })();
+      };
+      if (document.readyState === "complete") onLoad();
+      else window.addEventListener("load", onLoad);
+    });
   </script>
   <div class="system-ui" id="max-width-wrapper">
-    <h1>{title}</h1>
+    <h1 data-post={mySlugify(title)} transition:name="post-title" transition:animate="initial">{title}</h1>
     <p id="top-row">
       <span id="left-top-row">
         {
@@ -49,11 +57,14 @@ const { description = "Arhan's Blog", pubDate, minutesRead, title, lobsters, hac
               Published{" "}
               <span data-date={pubDate?.valueOf()}>
                 <script>
-                  const parent = document.querySelector("[data-date]")!;
-                  parent.textContent = new Date(+parent.getAttribute("data-date")!).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
+                  document.addEventListener("astro:page-load", () => {
+                    const parent = document.querySelector("#left-top-row [data-date]");
+                    if (!parent) return;
+                    parent.textContent = new Date(+parent.getAttribute("data-date")!).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    });
                   });
                 </script>
               </span>
@@ -118,6 +129,11 @@ const { description = "Arhan's Blog", pubDate, minutesRead, title, lobsters, hac
     margin-bottom: 10px;
     margin-right: auto;
     margin-left: auto;
+
+    // Shrink-wrap so the title's transition snapshot matches the text's shape
+    h1 {
+      width: fit-content;
+    }
 
     #blog-body {
       padding-bottom: 15px;

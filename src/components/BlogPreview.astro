@@ -1,4 +1,6 @@
 ---
+import { mySlugify } from "../lib/utils";
+
 interface Props {
   pubDate?: Date;
   minutesRead: string,
@@ -24,7 +26,7 @@ if (
     >{pubDate === undefined && "PREVIEW"}</span
   >
   <span class:list={["boop", { lb: !colorDotRed, lr: colorDotRed }]}></span>
-  <a href={url} class="white-link">{title}</a>
+  <a href={url} class="white-link" data-post={mySlugify(title)}>{title}</a>
   <div class="reading-time">{minutesRead}</div>
   <div class:list={["timeline-1", { first, last }]}></div>
   <div class:list={["timeline-2", { first, last }]}></div>
