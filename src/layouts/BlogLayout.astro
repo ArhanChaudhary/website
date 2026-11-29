@@ -26,27 +26,36 @@ const { description = "Arhan's Blog", pubDate, private: private_, minutesRead, t
   <script>
     import "../lib/titleTransition";
 
-    document.addEventListener("astro:page-load", () => {
-      if (!document.querySelector("h1[data-post]")) return;
-      const key = "blog-scroll-position:" + location.pathname;
-      const flexWrapper = document.getElementById("flex-wrapper")!;
+    // Unlike scroll events, pagehide ignores client-side navigations
+    window.addEventListener("pagehide", () => {
+      sessionStorage.setItem(
+        "blog-scroll-position:" + location.pathname,
+        String(document.getElementById("flex-wrapper")!.scrollTop)
+      );
+    });
+  </script>
+  <script is:inline>
+    // Restore scroll only when reloading a post; navigating to one starts at the top.
+    // readyState is "loading" only for the first document, not client navigations.
+    (() => {
+      const [navigation] = performance.getEntriesByType("navigation");
+      if (document.readyState !== "loading" || navigation.type !== "reload") return;
+      const flexWrapper = document.getElementById("flex-wrapper");
       const restore = () => {
-        const saved = parseFloat(sessionStorage.getItem(key)!);
+        const saved = parseFloat(sessionStorage.getItem("blog-scroll-position:" + location.pathname));
         if (!isNaN(saved)) {
           flexWrapper.scrollTo(0, saved);
         }
       };
-      restore();
-      // Layout is final only after load; saving earlier would persist a clamped position
-      const onLoad = () => {
+      // Stay hidden until restored so the top is never painted
+      flexWrapper.style.visibility = "hidden";
+      document.addEventListener("DOMContentLoaded", () => {
         restore();
-        flexWrapper.addEventListener("scroll", () => {
-          sessionStorage.setItem(key, String(flexWrapper.scrollTop));
-        }, { passive: true });
-      };
-      if (document.readyState === "complete") onLoad();
-      else window.addEventListener("load", onLoad);
-    });
+        flexWrapper.style.visibility = "";
+      });
+      // Layout keeps changing until load (images), so correct the position then
+      window.addEventListener("load", restore);
+    })();
   </script>
   <div class="system-ui" id="max-width-wrapper">
     <h1 data-post={mySlugify(title)} transition:name="post-title" transition:animate="initial">{title}</h1>
@@ -222,7 +231,7 @@ const { description = "Arhan's Blog", pubDate, private: private_, minutesRead, t
   table td {
     padding: 0.1em 1.25em;
   }
-  
+
   #blog-body > :first-child {
     margin-block-start: 1.5em;
   }
