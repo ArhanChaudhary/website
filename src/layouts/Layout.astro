@@ -408,22 +408,23 @@ const highlightIndex = sshUsers.indexOf(sshUser);
     box-sizing: border-box;
   }
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-
   // [data-astro-transition] is only set while a client navigation runs.
-  // The morphing title is excluded; it has its own animation.
+  // An incoming post fades in below its title, which has its own animation.
+  // The post being left is already rendered, so it stays opaque for its snapshot.
   @media (prefers-reduced-motion: no-preference) {
-    [data-astro-transition] #max-width-wrapper > :not(h1[data-post]) {
-      animation: fade-in 0.3s ease-out;
+    [data-astro-transition] h1[data-post] ~ * {
+      transition: opacity 0.3s ease-out;
+
+      @starting-style {
+        opacity: 0;
+      }
     }
   }
 
+  // post-page is the post being left, fading out over the incoming page.
   ::view-transition-group(post-title),
-  ::view-transition-group(post-title-in) {
+  ::view-transition-group(post-title-in),
+  ::view-transition-group(post-page) {
     animation-duration: 0.3s;
   }
 

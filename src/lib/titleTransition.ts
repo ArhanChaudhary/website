@@ -2,12 +2,14 @@
 const NAME = "post-title";
 // Gives the incoming title a different name so it fades in place instead of morphing.
 const NAME_IN = "post-title-in";
+// Must match the ::view-transition-group selector in Layout.astro.
+const PAGE_NAME = "post-page";
 const NAMED_LINK = 'a[data-post][style*="view-transition-name"]';
 const TITLE = `${NAMED_LINK}, h1[data-post]`;
 let listScroll = 0;
 let sourceOnScreen = true;
 
-function nameTitle(el: HTMLElement | null | undefined, name = NAME) {
+function setName(el: HTMLElement | null | undefined, name = NAME) {
   el?.style.setProperty("view-transition-name", name);
 }
 
@@ -24,8 +26,16 @@ document.addEventListener("click", (e) => {
   document
     .querySelector<HTMLElement>(NAMED_LINK)
     ?.style.removeProperty("view-transition-name");
-  nameTitle(link);
+  setName(link);
   listScroll = document.getElementById("flex-wrapper")!.scrollTop;
+});
+
+// Leaving a post: name its scroller so a snapshot of what is on screen fades out over
+// the incoming page. The scroller is viewport-sized however long the post is.
+document.addEventListener("astro:after-preparation", () => {
+  if (document.querySelector("h1[data-post]")) {
+    setName(document.getElementById("flex-wrapper"), PAGE_NAME);
+  }
 });
 
 document.addEventListener("astro:before-swap", (e) => {
@@ -36,7 +46,7 @@ document.addEventListener("astro:before-swap", (e) => {
   const slug =
     document.querySelector<HTMLElement>("h1[data-post]")?.dataset.post;
   if (slug) {
-    nameTitle(
+    setName(
       e.newDocument.querySelector<HTMLElement>(
         `a[data-post="${CSS.escape(slug)}"]`,
       ),
@@ -51,5 +61,5 @@ document.addEventListener("astro:after-swap", () => {
     document.getElementById("flex-wrapper")!.scrollTop = listScroll;
   }
   const dest = document.querySelector<HTMLElement>(TITLE);
-  if (dest && !(sourceOnScreen && onScreen(dest))) nameTitle(dest, NAME_IN);
+  if (dest && !(sourceOnScreen && onScreen(dest))) setName(dest, NAME_IN);
 });
