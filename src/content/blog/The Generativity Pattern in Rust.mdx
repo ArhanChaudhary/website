@@ -22,7 +22,7 @@ Aside from thinly spread academic literature[^literature], I haven't found an ac
 
 Let us take the role of a crate author about permutations. We want to investigate the [composition](https://en.wikipedia.org/wiki/Permutation_group#Composition_of_permutations–the_group_product) of zero-indexed permutations. This can be expressed nicely visually.
 
-<Typst code={PermutationExample} props={{ style: "max-height: 250px", preserveAspectRatio: "xMidYMid meet", width: null, height: null }} />
+<Typst code={PermutationExample} scale={2.66} />
 
 The permutation `b` defines the remapping of the elements from permutation `a`. Pretty simple. Notice that permutation composition is only possible under the following three conditions:
 
@@ -754,7 +754,7 @@ Here are some famous last words. Drop check eyepatch was accepted nine years ago
 
 The [existing avenue of improvement](https://github.com/rust-lang/rfcs/pull/3417) clarifies the semantics but still holds that this behavior will be *opt-in*. Hence, we can strengthen our confidence that the livelihood requirements for `generativity` will remain sound.
 
-There are two other soundness concerns that are unlikely to be problematic but are still brought up in brief:
+There are three other soundness concerns that are unlikely to be problematic but are still brought up in brief:
 
 - `generativity` relies on an unused variable, `lifetime_brand`, to impact borrow checking and the drop check. If support for unused variable analysis is ever removed, then [`scopeguard`](https://crates.io/crates/scopeguard), a crate with hundreds of millions of downloads, would break, and Rust is very careful not to break existing code. `scopeguard` [also relies](https://docs.rs/scopeguard/latest/src/scopeguard/lib.rs.html#287) on the `Drop` impl of an unused variable. Additionally, with the drop check, borrow checking must also run by virtue of `lifetime_brand`'s `Drop` impl, which could possibly access the borrow[^unreachable].
 - In the ultra rare case where `generativity` is used in a divergent function, the drop checker will realize that `Drop` never runs and skip the drop check entirely. [Special care](https://github.com/CAD97/generativity/pull/16) is required in this case to uphold soundness.

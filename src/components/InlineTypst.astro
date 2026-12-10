@@ -1,0 +1,39 @@
+---
+import { renderTypst } from "../lib/typst";
+
+interface Props {
+  /** One line of Typst markup, such as `$x^2$`. */
+  code: string;
+  /** What a screen reader announces in place of the drawing. */
+  label: string;
+}
+
+const { code, label } = Astro.props;
+
+// At 100pt the page is one line that ends at the baseline and reaches 1em above it.
+const svg = await renderTypst(`#set text(size: 100pt, top-edge: 1em, fill: black)\n${code}`, {
+  // The bundled stylesheet restyles every svg on the page.
+  style: false,
+  props: {
+    role: "img",
+    "aria-label": label,
+    width: null,
+    height: null,
+    // The font size gives Typst's math font the x-height of the body font. The top
+    // margin cancels the height, so the drawing never changes the height of its line.
+    style: "display: inline-block; font-size: 1.2em; height: 1em; margin: -1em 0 0; overflow: visible",
+  },
+  cheerio: {
+    // Without the stylesheet, the text layer for selection would show.
+    postprocess: ($) => {
+      $("foreignObject").remove();
+      return $;
+    },
+  },
+});
+// The black it is drawn in becomes the colour of the surrounding text.
+const drawing = svg.replaceAll('"#000"', '"currentColor"');
+---
+
+{/* A line may break after a drawing but not after a word joiner, so punctuation stays with it. */}
+<span style="white-space: nowrap"><Fragment set:html={drawing} />&#x2060;</span>

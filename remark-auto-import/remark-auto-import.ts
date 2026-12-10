@@ -25,12 +25,16 @@ const additionals = new Array<{
     defaultImport: "ContentVideo",
   },
   {
-    importPath: "astro-typst/src/components",
-    namedImports: [{ name: "Typst" }],
+    importPath: "/src/components/Typst.astro",
+    defaultImport: "Typst",
   },
   {
     importPath: "/src/components/Aside.astro",
     defaultImport: "Aside",
+  },
+  {
+    importPath: "/src/components/InlineTypst.astro",
+    defaultImport: "InlineTypst",
   }
 );
 const flatCollections = ["cubing-competition", "book-review", "ctf-write-up"];

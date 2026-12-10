@@ -64,6 +64,11 @@ export async function GET(context: { site: URL }) {
           tagName,
           attribs: { ...attribs, controls: "" },
         }),
+        // A labelled drawing stays in the feed as its label.
+        svg: (tagName, attribs) =>
+          attribs["aria-label"]
+            ? { tagName: "span", attribs: {}, text: attribs["aria-label"] }
+            : { tagName, attribs },
       },
       nonTextTags: ["script", "style", "textarea", "option", "xmp", "svg"],
     });

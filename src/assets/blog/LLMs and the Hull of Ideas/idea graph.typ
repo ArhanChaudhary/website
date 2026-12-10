@@ -1,12 +1,22 @@
-#set page(width: auto, height: auto, margin: 0em)
-
 #import "@preview/cetz:0.5.2": canvas, draw
 
 #let state = int(sys.inputs.at("state", default: "0"))
-#let offwhite = color.hsl(0deg, 0, 88%)
-#let hull-stroke = (paint: color.hsl(8deg, 75%, 58%), thickness: 2pt)
+#let thickness = 4pt
+#let prev-thickness = 1.5pt;
+#let red = color.hsl(8deg, 75%, 58%)
+// The post's background, which earlier outlines fade towards.
+#let background = color.hsl(240deg, 6%, 10%)
+// How far an outline fades one and two states after the state that adds it.
+#let faded = (55%, 68%)
+// The stroke of the outline that state `n` adds. Later states draw it thinner and fainter.
+#let outline(n) = if state == n { (paint: red, thickness: thickness) } else {
+    let fade = faded.at(state - n - 1)
+    (paint: color.mix((red, 100% - fade), (background, fade), space: rgb), thickness: prev-thickness)
+}
 // How far an outline sits outside the nodes it encloses, in inches.
 #let gap = 0.35
+// The same for the border, which is 0.2in outside the convex hull.
+#let border-gap = gap + 0.2
 
 // Positions in inches. A–H are the outer points, clockwise from the top.
 #let nodes = (
@@ -35,7 +45,7 @@
 
 // A closed outline `gap` outside a clockwise path. Each stop on the path is a node,
 // or four letters naming two edges for the point where they cross.
-#let hull(stops) = {
+#let hull(stops, stroke) = {
     let path = stops
         .split()
         .map(stop => {
@@ -46,7 +56,7 @@
         let ((x1, y1), (x2, y2)) = (path.at(i), path.at(calc.rem(i + 1, path.len())))
         calc.atan2(x2 - x1, y2 - y1) + 90deg
     }
-    draw.merge-path(close: true, stroke: hull-stroke, {
+    draw.merge-path(close: true, stroke: stroke, {
         for (i, point) in path.enumerate() {
             let (from, to) = (outward(i - 1), outward(i))
             // Clockwise sweep between the two sides; rounded so that doubling back is exactly 180.
@@ -65,9 +75,10 @@
 }
 
 // Padding is half the outermost stroke's width, so that stroke ends exactly at the page edge.
+// Every state is as wide as the last, so a narrow screen shrinks them all alike.
 #canvas(
     length: 1in,
-    padding: if state == 0 { 0.5pt } else { hull-stroke.thickness / 2 },
+    padding: (x: thickness / 2, y: if state == 0 { 0.5pt } else { thickness / 2 }),
     {
         import draw: *
         set-style(stroke: offwhite)
@@ -75,10 +86,14 @@
         for (name, position) in nodes { circle(position, radius: 0.15, name: name) }
         for edge in edges { line(edge.first(), edge.last()) }
 
+        // Each state keeps the outlines before it and draws its own on top.
         // The concave hull traces the outermost edges, so it runs out to D and back.
-        if state == 1 { hull("A ALBI B C BKCL K D K ELFK E EJFK F G GLHJ H") }
-        if state == 2 { hull("A B C D E F G H") }
-        // A border where the canvas ends with either hull drawn.
-        if state == 3 { rect-around(..nodes.values(), padding: gap, stroke: hull-stroke) }
+        if state >= 1 { hull("A ALBI B C BKCL K D K ELFK E EJFK F G GLHJ H", outline(1)) }
+        if state >= 2 { hull("A B C D E F G H", outline(2)) }
+        if state >= 3 { rect-around(..nodes.values(), padding: border-gap, stroke: outline(3)) }
+
+        // Reserves the border's width in every state.
+        let xs = nodes.values().map(position => position.first())
+        hide(bounds: true, line((calc.min(..xs) - border-gap, 0), (calc.max(..xs) + border-gap, 0)))
     },
 )

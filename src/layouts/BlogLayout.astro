@@ -33,6 +33,27 @@ const { description = "Arhan's Blog", pubDate, private: private_, minutesRead, t
         String(document.getElementById("flex-wrapper")!.scrollTop)
       );
     });
+
+    // A footnote's return arrow scrolls to its reference and takes the footnote's
+    // fragment out of the URL. Capturing runs this before the router's click handler.
+    document.addEventListener(
+      "click",
+      (e) => {
+        const arrow = (e.target as Element).closest<HTMLAnchorElement>("a[data-footnote-backref]");
+        if (!arrow || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const reference = document.getElementById(decodeURIComponent(arrow.hash.slice(1)));
+        if (!reference) return;
+        e.preventDefault();
+        reference.scrollIntoView();
+        reference.focus({ preventScroll: true });
+        if (decodeURIComponent(location.hash) !== "#" + arrow.closest("li")?.id) return;
+        // The router numbers the entries it pushes, so above 0 the entry before this one
+        // is the post as it was before the footnote was opened.
+        if (history.state?.index > 0) history.back();
+        else history.replaceState(history.state, "", location.pathname + location.search);
+      },
+      true
+    );
   </script>
   <script is:inline>
     // Restore scroll only when reloading a post; navigating to one starts at the top.

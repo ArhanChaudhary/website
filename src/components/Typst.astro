@@ -1,0 +1,33 @@
+---
+import { renderTypst } from "../lib/typst";
+
+interface Props {
+  /** The contents of a `.typ` file. */
+  code: string;
+  /** What the file reads from `sys.inputs`. */
+  inputs?: Record<string, string>;
+  /** CSS pixels per Typst point. */
+  scale?: number;
+}
+
+const { code, inputs, scale = 1 } = Astro.props;
+
+const svg = await renderTypst(
+  code,
+  {
+    cheerio: {
+      // The page's width in points becomes a width in pixels. The height follows from the
+      // viewBox, so a column narrower than the drawing shrinks it in proportion.
+      postprocess: ($) => {
+        const root = $("svg");
+        const [, , width] = root.attr("viewBox")!.split(" ").map(Number);
+        root.attr({ width: null, height: null, style: `width: ${+(width * scale).toFixed(2)}px` });
+        return $;
+      },
+    },
+  },
+  inputs
+);
+---
+
+<Fragment set:html={svg} />

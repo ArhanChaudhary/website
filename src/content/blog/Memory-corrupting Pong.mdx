@@ -28,7 +28,7 @@ The compiler stores the local variables of a function in a memory region called 
 
 If you run the above program and enter 5, the NAND memory allocator does this to allocate the array:
 
-<Typst code={Memory} props={{ "style": "max-height: 500px", preserveAspectRatio: "xMidYMid meet", width: null, height: null }} />
+<Typst code={Memory} scale={2.632} />
 
 The NAND memory allocator traverses a linked list of memory blocks and returns the first one with enough memory to satisfy the allocation request. It can undoubtedly be made [more efficient](https://en.wikipedia.org/wiki/Memory_management#Implementations). The screen is stored as a bitmap of 512 (length) * 256 (width) = 131072 pixels in its own dedicated memory region. There are no colors; a 0 means black and a 1 means green. To *allocate memory on the screen instead of the heap* means to tell the memory allocator to treat the screen memory region as the heap memory region.
 

@@ -1,8 +1,6 @@
-#set text(fill: color.hsl(0deg, 0, 88%), size: 10pt)
-#set page(width: auto, height: auto, margin: 0em)
+#set text(size: 10pt)
 
 #import "@preview/cetz:0.4.2"
-#let offwhite = color.hsl(0deg, 0, 88%)
 #let a = $<-$
 #let empty(i) = range(i).map(i => [])
 

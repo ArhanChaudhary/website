@@ -441,6 +441,15 @@ const highlightIndex = sshUsers.indexOf(sshUser);
 
   sup a {
     color: inherit;
+    position: relative;
+
+    // A click target larger than the digit. It ends at the bottom of the line and
+    // reaches less far left, where the previous word sits closest.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.2em -0.8em -0.8em -0.5em;
+    }
   }
 
   a {

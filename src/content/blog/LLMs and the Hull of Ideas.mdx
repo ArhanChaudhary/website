@@ -8,9 +8,9 @@ A relatively common belief about LLMs is that they only operate within the exist
 
 Let us briefly examine the most interesting mathematical discovery made by an LLM: Levent Alpöge's AI-assisted formal proof of the [Generalized Riemann hypothesis](https://en.wikipedia.org/wiki/Generalized_Riemann_hypothesis), the acclaimed "holy grail" of mathematical proofs. At a glance, it seems straightforward to argue LLMs are capable of novel thought: its proof evaded mathematicians for over 100 years, thus the LLM must have created never-before-seen mathematics. Alpöge writes in his [remark](https://alpo.ge/remark.pdf) about "new and shocking" "Fourier-analytic ideas" used in the foundations of the proof. On the other hand, [more recent AI-generated results](https://arxiv.org/pdf/2612.00887)[^sketchy] claim each step of the proof "uses at least one substantive technique documented before the proof appeared." Without rigorous human understanding, either argument is speculation, but the point is that it's not so clear whether LLMs are capable of novel thought.
 
-[^sketchy]: This preprint is admittedly very sketchy. The author is from Stanford but does not seem to be a mathematician, and the [attached GitHub repository](https://github.com/leoask2002/Riemann-Hypothesis-a-Human-Centric-Proof-Analysis) is also entirely AI-generated. I have a defensible reason for its inclusion: I personally believe that modern LLMs seldom hallucinate or produce falsifiable claims. Despite having said that, I have actually personally found hallucinations somewhat common for one-shot prompts, but I think LLMs are more than likely to correct those hallucinations as it spends more time reasoning about a problem. Thus, my instinctual reaction is "it's probably right" more than "it's probably wrong." Additionally, the author shares a mapping of "proof operations" to citations of prior usage on Appendix B and on an [atlas](https://github.com/leoask2002/Riemann-Hypothesis-a-Human-Centric-Proof-Analysis/blob/main/figures/atlas.html). Now, all of this is not to say I don't take this result with intense skepticism; my point serves to catalog an opposing argument.
+[^sketchy]: This preprint is admittedly very sketchy. The author is from Stanford but does not seem to be a mathematician, and the [attached GitHub repository](https://github.com/leoask2002/Riemann-Hypothesis-a-Human-Centric-Proof-Analysis) is also pretty obviously AI-generated. I have a defensible reason for its inclusion: I personally believe that modern LLMs seldom hallucinate or produce falsifiable claims, especially with AI-generated math. They are made more unlikely with multiple prompts, high reasoning settings, and proof that the LLM has seen the full problem. Thus, my instinctual reaction is "it's probably right" more than "it's probably wrong." Additionally, the author shares a mapping of "proof operations" to citations of prior usage on Appendix B and on an [atlas](https://github.com/leoask2002/Riemann-Hypothesis-a-Human-Centric-Proof-Analysis/blob/main/figures/atlas.html). Now, all of this is not to say I don't take this result with intense skepticism; my point serves to catalog an opposing argument.
 
-There is a growing need to classify LLMs by their ability to solve problems. Such a classification is inevitably going to be qualitative, not quantitative. The truth is, we don't actually understand how emergent behavior like reasoning arises in LLMs. [Not even Anthropic](https://transformer-circuits.pub/). In this article I introduce my own lens for analysis: the HULL framework.
+There is a growing need to classify LLMs by their ability to solve different types of problems. Such a classification is inevitably going to be qualitative, not quantitative. The truth is, we don't actually understand how emergent behavior like reasoning arises in LLMs. [Not even Anthropic](https://transformer-circuits.pub/). In this article I introduce my own lens for analysis: the HULL framework.
 
 # The HULL framework
 
@@ -18,7 +18,7 @@ We are going to heavily focus on mathematics for the rest of this article, but t
 
 We need, as a precursory step, a useful way to represent mathematical ideas. A hopefully uncontroversial approach is to utilize an *idea graph*: we define all of math as a collection of foundational ideas with connections between them. We can illustrate this idea graph with circles to represent a mathematical idea and lines that connect them together.
 
-<Typst input={{ mainFileContent: IdeaGraph, inputs: { state: "0" } }} props={{ "style": "max-height: 300px; max-width: 93%", preserveAspectRatio: "xMidYMid meet", width: null, height: null }} />
+<Typst code={IdeaGraph} inputs={{ state: "0" }} scale={0.923} />
 
 For disambiguation, we will refer to each idea circle as a "node" and each connection between two idea circles as an "edge".
 
@@ -34,45 +34,47 @@ We can finally introduce the HULL framework. The HULL framework addresses the di
 
 [^analogue]: The naming of these categorizes is an analogue to [P vs NP](https://en.wikipedia.org/wiki/P_versus_NP_problem), but note that the HULL framework is very different to complexity theory.
 
-The categorization of each problem is perhaps unsatisfying: it is temporal and probabilistic. We can only make convincing arguments that a problem is in a category, and those arguments are only applicable to the argument's point of time. With that, we can explain what each of these categories mean.
+The categorization of each problem is perhaps unsatisfying: it is temporal and, at worst, probabilistic. We can only make a convincing argument about which category a problem belongs to, and that argument is only applicable to its point of time. With that, we can explain what each of these categories mean.
 
 ## HULL
 
-<Typst input={{ mainFileContent: IdeaGraph, inputs: { state: "1" } }} props={{ "style": "max-height: 328px", preserveAspectRatio: "xMidYMid meet", width: null, height: null }} />
+A problem is stated to be HULL if its *first known solution* strictly consists of successive applications of known ideas in literature such that each successive connection between each idea is also known. In our jargon, a problem is stated to be HULL if any walk of the idea graph leads to a solution (to be precise, every node has an implied self-loop). Because our inclusion criterion guarantees that every node and edge is within human knowledge, HULL implies that a problem is within the grasp of what we already know.
 
-it's not going to be euclidean, which means a straight line between two points on the hull does not actually represent a linear interpolation of ideas
+One example of a HULL problem is applying the power rule to compute the derivative of <InlineTypst code="$x^2$" label="x squared" />. But not all HULL problems are so easy; the applications of some ideas may require complex implementation details or infeasible amounts of computation. For example, the recent [factorization of RSA-896](https://en.wikipedia.org/wiki/RSA_numbers#RSA-896) uses mathematical and programming techniques that have been known since [at least 2014](https://cado-nfs.gitlabpages.inria.fr/#feat), yet it required 30 GPU-years of compute. In general, the practical difficulty of a problem is weakly correlated to its category.
 
-encompass
+We can illustrate HULL as an outline that encompasses our idea graph. It represents the extent of current human knowledge.
 
-- solved 
-- I argue that every single problem outside of the hull regardless of how close it is to the hull belongs in NHULL. are transformers doomed to forever only answer within the current realm of knowledge or will there be some runaway growth of knowledge as a function of computing power
-- HULL: a problem is in HULL if it can be solved using strictly the existing mathematical ideas in literature
-- Lean and Z3 sit squarely in HULL
-- AI: A path is HULL if every step is either an instance of a published result or a move that a published proof already makes for the same purpose. Otherwise it is at least CHULL.
-  - It is refutable. A CHULL claim names a specific step and says no precedent exists. Anyone can defeat it by producing one.
-  - It matches your temporal view. The test runs against the literature as it stood at the time, with no appeal to anyone's mind.
-  - It treats humans and LLMs alike. "Routine for a specialist" assumes a human solver. Precedent in the literature is close to "present in the training data", which is your actual question.
-  - It handles rediscovery. A step the solver reinvented but that was already published has precedent, so it counts as HULL.
+<Typst code={IdeaGraph} inputs={{ state: "1" }} scale={0.923} />
+
+I implied that we have to solve a problem before we can categorize it. Indeed; otherwise, we can only make an educated guess about its category.
 
 ## CHULL
 
-<Typst input={{ mainFileContent: IdeaGraph, inputs: { state: "2" } }} props={{ "style": "max-height: 328px", preserveAspectRatio: "xMidYMid meet", width: null, height: null }} />
+A problem is stated to be in CHULL if cannot be solved using strictly the known ideas in literature, and it requires introducing another unknown idea that is based on existing idea(s) from literature
 
-- AI: I only examine temporal knowledge. A problem's class is judged by the path that was found, against the literature at that time. An undiscovered path from older ideas doesn't count, and that is a feature. (do the same for NHULL)
+more exposition
+
+<Typst code={IdeaGraph} inputs={{ state: "2" }} scale={0.923} />
+
+I have purposefully deferred this explanation until now to avoid introducing too many concepts too quickly.
+it's not going to be euclidean, which means a straight line between two points on the hull does not actually represent a linear interpolation of ideas
+- I argue that every single problem outside of the hull regardless of how close it is to the hull belongs in NHULL. are transformers doomed to forever only answer within the current realm of knowledge or will there be some runaway growth of knowledge as a function of computing power
+- AI: An undiscovered path from older ideas doesn't count, and that is a feature. 
 - I hope the time component is fairly intuitive: a problem that used to be hard 200 years ago could be trivial today.
+- all CHULL becomes hull
 - by a rubber band stretched around the subset.
-- CHULL: a problem is in CHULL if cannot be solved using strictly the existing mathematical ideas in literature, and it requires introducing another unknown idea that is based on existing idea(s) from literature
-- AI: The GRH proof is probably at least CHULL, because it needs a novel argument about multiplicity. That is a judgment about the proof, not about LLMs.
 - like the point of a convex hull is to represent a frontier
-- if i just say "frontier" then I haven't specified how that frontier is conceptually made
 - the underlying representation itself is a graph of a ideas; the above is the only purpose of the convex hull
 - The distance between any two nodes is . This implies that each node belongs in a higher dimension
 - largely arbitrary and relative
+- flt is chull
 
 ## NHULL
 
-<Typst input={{ mainFileContent: IdeaGraph, inputs: { state: "3" } }} props={{ "style": "max-height: 328px", preserveAspectRatio: "xMidYMid meet", width: null, height: null }} />
+<Typst code={IdeaGraph} inputs={{ state: "3" }} scale={0.923} />
 
+- AI: An undiscovered path from older ideas doesn't count, and that is a feature. 
+- something seemingly NHULL could be secretly CHULL but deep into the hull
 - a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if a problem is in NHULL until it is solved. For a problem to be in NHULL it fundamentally means there exists any part of its solution with no known connections to any branch or problem of mathematics. Future connections to existing areas of math may be established after an NHULL problem is solved, but this does not matter. All solved NHULL problems become HULL problems.
 - they do not necessarily need to derive their work based on existing work. they may, but they can develop their own framework of mathematics to solve the problem
 - For a problem to be in NHULL there exists any part of its solution with no known connections to any branch or problem of mathematics. ie an NHULL can consist of any amount of CHULL problems as long as there is at least one part of the proof that is too novel to be in CHULL
@@ -83,12 +85,9 @@ encompass
 - AI: I don't care that NHULL is hard to classify. One unambiguous case would show LLMs are NHULL, so I don't need a general classifier. The question I care about is "are LLMs NHULL".
 - i think that given some imperfect knowledge about math there are some ideas that are isolated from trying out every permutations of the existing ideas alone
 
-## Classification of capability
-
-- I propose the following hierarchy: NHULL > CHULL > HULL. This represents the level of capability: if the transformer architecture is in NHULL, then it can solve all NHULL, CHULL, and HULL problems (I define this to be everything); if the transformer architecture is in CHULL, then it can solve all CHULL and HULL problems; if the transformer architecture is in HULL, then it can only solve all HULL problems.
-
 # What makes an idea "new"?
 
+- AI: I treat every edge as irreducible: it joins two ideas with no third idea in between. Suppose instead that an edge could be made of smaller edges. Those could be made of smaller ones, down to single logical inferences. Every proof can be written at that grain, which is what Lean does, and every single inference applies a rule of logic that is already known. Every proof would then be a path of known edges, so every theorem with a proof would be HULL, Cantor's included.
 - problems can be categorized into
 - how do you define what belongs on the convex hull? What is stopping me from claiming all of ZFC mathematics is within the capability of an LLM because ?
 - AI: an NHULL problem does not inherently require a lot of time. The two often go together historically, but they come apart in both directions: - Long without being NHULL. A proof can be enormous and still use only moves with precedent, such as a huge case check. The 17 million lines of the Lean proof say nothing about its class. - NHULL without being long. Cantor's diagonal argument is a paragraph. The centuries before it were spent with nobody taking the step, not with anyone working through it.  A program could list every possible Lean proof one character at a time, and it would eventually prove anything provable. An LLM picks its words partly at random, so with enough attempts it too would eventually print any proof. By that logic every solver is NHULL.
@@ -102,10 +101,20 @@ encompass
 - Goedecke's article  [Sean Goedecke](https://www.seangoedecke.com/ai-mathematics-does-not-rely-on-brute-force/)
 - I think that's fair, but I also think there is value in at least trying. like I think there is value in some sort of distinction between "an LLM is only capable of what was in its training data" and "an LLM can come up with brand new ideas on its own".
 
+## Classification of capability
+
+i think the first ever copilot model was definitely HULL
+it didnt have reasoning and it was literally an autocomplete engine
+- I propose the following hierarchy: NHULL > CHULL > HULL. This represents the level of capability: if the transformer architecture is in NHULL, then it can solve all NHULL, CHULL, and HULL problems (I define this to be everything); if the transformer architecture is in CHULL, then it can solve all CHULL and HULL problems; if the transformer architecture is in HULL, then it can only solve all HULL problems.
+- Lean and Z3 sit squarely in HULL
+
 # Are LLMs NHULL?
 
 - there is another aspect which i want to sort of caution on which is that as two people who have collectively have never really proved anything outside the hull in our lives and likely won't, i think there is a depth to our ignorance that we are not personally able to understand. I think that's fine I won't claim to have a theory that represents every perspective
+- but there is another criticism which i concede to which is that as someone who has not proven anything outside the hull and likely never will, i think there is a depth to my ignorance that i am not personally able to understand
 - we cannot disprove it
 - I do not claim LLMs are at least CHULL because
 - I will make no conclusions in my article
 - I simply just want to develop a better way to classify the capabilities of an LLM
+
+Until next time!
