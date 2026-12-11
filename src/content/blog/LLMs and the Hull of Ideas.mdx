@@ -34,44 +34,32 @@ We can finally introduce the HULL framework. The HULL framework addresses the di
 
 [^analogue]: The naming of these categorizes is an analogue to [P vs NP](https://en.wikipedia.org/wiki/P_versus_NP_problem), but note that the HULL framework is very different to complexity theory.
 
-The categorization of each problem is perhaps unsatisfying: it is temporal and, at worst, probabilistic. We can only make a convincing argument about which category a problem belongs to, and that argument is only applicable to its point of time. With that, we can explain what each of these categories mean.
+The categorization of each problem is perhaps unsatisfying: it is, at worst, temporal and probabilistic. We can only make a convincing argument about which category a problem belongs to, and that argument may only be applicable to its point of time. With that, we can explain what each of these categories mean.
 
 ## HULL
 
-A problem is stated to be HULL if its *first known solution* strictly consists of successive applications of known ideas in literature such that each successive connection between each idea is also known. In our jargon, a problem is stated to be HULL if any walk of the idea graph leads to a solution (to be precise, every node has an implied self-loop). Because our inclusion criterion guarantees that every node and edge is within human knowledge, HULL implies that a problem is within the grasp of what we already know.
+A problem is stated to be HULL if *any known solution* strictly consists of successive applications of known ideas in literature such that each successive connection between each idea is also known. In our jargon, a problem is stated to be HULL if any walk of the idea graph leads to a solution (to be precise, every node has an implied self-loop). Because our inclusion criterion guarantees that every node and edge is within human knowledge, HULL implies that a problem is within the grasp of what we already know.
 
-One example of a HULL problem is applying the power rule to compute the derivative of <InlineTypst code="$x^2$" label="x squared" />. But not all HULL problems are so easy; the applications of some ideas may require complex implementation details or infeasible amounts of computation. For example, the recent [factorization of RSA-896](https://en.wikipedia.org/wiki/RSA_numbers#RSA-896) uses mathematical and programming techniques that have been known since [at least 2014](https://cado-nfs.gitlabpages.inria.fr/#feat), yet it required 30 GPU-years of compute. In general, the practical difficulty of a problem is weakly correlated to its category.
+One example of a HULL problem right now is applying the power rule to compute the derivative of <InlineTypst code="$x^2$" label="x squared" />. But not all HULL problems are so easy; the applications of some ideas may require complex implementation details or infeasible amounts of computation. For example, the recent [factorization of RSA-896](https://en.wikipedia.org/wiki/RSA_numbers#RSA-896) uses mathematical and programming techniques that have been known since [at least 2014](https://cado-nfs.gitlabpages.inria.fr/#feat), yet it required 30 GPU-years of compute.
 
-We can illustrate HULL as an outline that encompasses our idea graph. It represents the extent of current human knowledge.
+We can illustrate HULL as an outline that encompasses our idea graph. It represents the frontier of current human knowledge.
 
 <Typst code={IdeaGraph} inputs={{ state: "1" }} scale={0.923} />
 
-I implied that we have to solve a problem before we can categorize it. Indeed; otherwise, we can only make an educated guess about its category.
+I implied that we have to solve a problem before we can categorize it. Indeed; otherwise, we can only make an educated guess about its category. We will talk about why problems are classified by their solutions in the next section.
 
 ## CHULL
 
-A problem is stated to be in CHULL if its *first known solution* introduces a previously unknown idea based on existing ideas from literature
-
-I also implied that problems are classified by their solutions. We will bring this up in the following section.
-
-cannot be strictly solved using known ideas in literature, and it 
-
-- I have no singular definition of an idea, as any definition of an idea is congruent with the HULL framework; perhaps I should be more clear about this.
-
-more exposition
+CHULL stands for [convex hull](https://en.wikipedia.org/wiki/Convex_hull). You can imagine the convex hull as a rubber band stretched around the idea graph:
 
 <Typst code={IdeaGraph} inputs={{ state: "2" }} scale={0.923} />
 
-I have purposefully deferred this explanation until now to avoid introducing too many concepts too quickly.
-it's not going to be euclidean, which means a straight line between two points on the hull does not actually represent a linear interpolation of ideas
+A problem is stated to be in CHULL if *any known solution* introduces either a previously unknown idea derived from known ideas in literature or an unknown connection between two known ideas, and it is not in HULL.
 
-- HULL problems 
-- I argue that every single problem outside of the hull regardless of how close it is to the hull belongs in NHULL. are transformers doomed to forever only answer within the current realm of knowledge or will there be some runaway growth of knowledge as a function of computing power
-- AI: An undiscovered path from older ideas doesn't count, and that is a feature. 
-- I hope the time component is fairly intuitive: a problem that used to be hard 200 years ago could be trivial today.
-- all CHULL becomes hull
-- by a rubber band stretched around the subset.
-- like the point of a convex hull is to represent a frontier
+- it's not going to be euclidean, which means a straight line between two points on the hull does not actually represent a linear interpolation of ideas. it merely represents an abstract connection between two ideas.
+- The ideas introduced in a solution CHULL problem are immediately 
+- This is one reason why the categorization of a problem is temporal: a problem that used to be hard 200 years ago could be trivial today.
+
 - the underlying representation itself is a graph of a ideas; the above is the only purpose of the convex hull
 - The distance between any two nodes is . This implies that each node belongs in a higher dimension
 - largely arbitrary and relative
@@ -83,19 +71,20 @@ a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if
 
 <Typst code={IdeaGraph} inputs={{ state: "3" }} scale={0.923} />
 
-- AI: An undiscovered path from older ideas doesn't count, and tha is a feature. 
+- I argue that every single problem outside of the hull regardless of how close it is to the hull belongs in NHULL. are transformers doomed to forever only answer within the current realm of knowledge or will there be some runaway growth of knowledge as a function of computing power
+- AI: An undiscovered path from older ideas doesn't count, and tha is a feature. (Say how its technically possible with CHULL but pretty unlikely)
 - something seemingly NHULL could be secretly CHULL but deep into the hull
 - they do not necessarily need to derive their work based on existing work. they may, but they can develop their own framework of mathematics to solve the problem
 - For a problem to be in NHULL there exists any part of its solution with no known connections to any branch or problem of mathematics. ie an NHULL can consist of any amount of CHULL problems as long as there is at least one part of the proof that is too novel to be in CHULL
 - quintic (galois)
 - cantor
-- humans are NHULL
-- so you’re saying it’s possible to explore a node so far out of the corpus that it’s totally isolated by sheer thought
+- it’s possible to explore a node so far out of the corpus
 - AI: I don't care that NHULL is hard to classify. One unambiguous case would show LLMs are NHULL, so I don't need a general classifier. The question I care about is "are LLMs NHULL".
 - i think that given some imperfect knowledge about math there are some ideas that are isolated from trying out every permutations of the existing ideas alone
 
 # What makes an idea "new"?
 
+- I have no singular definition of an idea, as any definition of an idea is congruent with the HULL framework under the irreducibility constraint.
 - Any granularity of idea is congruent with the HULL framework. 
 - how do you define what belongs on the convex hull? What is stopping me from claiming all of ZFC mathematics is within the capability of an LLM?
 - saying that "all of math is accessible because it can be composed of axioms" may be true but is not the way humans or even LLMs think about mathematics. "may be true" meaning that, sure, there is probably some undiscovered infinitely complicated machine that can take any math problem and decompose it into the minimal set of axioms required to prove it, but this is just not how we do math
@@ -115,6 +104,7 @@ a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if
 - 
 - I propose the following hierarchy: NHULL > CHULL > HULL. This represents the level of capability: if the transformer architecture is in NHULL, then it can solve all NHULL, CHULL, and HULL problems (I define this to be everything); if the transformer architecture is in CHULL, then it can solve all CHULL and HULL problems; if the transformer architecture is in HULL, then it can only solve all HULL problems.
 - Lean and Z3 sit squarely in HULL
+- writing this blog post is probably CHULL because it is derived from 
 - humans are NHULL
 
 # Are LLMs NHULL?
