@@ -27,7 +27,7 @@ The criterion for whether a node or edge is included is that it is within the cu
 This level of abstraction can be hard to think about, so here is a simple example. Say we wanted to create an idea graph for calculus. We could have a nodes representing the concept of integration, differentiation, and the Fundamental Theorem of Calculus. The Fundamental Theorem of Calculus relates integration and differentiation as inverse operations, so we would have edges connecting both of those nodes to it. Nodes can also represent algorithms, such as the Newton—Raphson Method, which is an iterative procedure that approximates the zeros of a function. More advanced calculus topics, such as vector fields, the Jacobian matrix, and differential equations, are each nodes that connect and stem from the foundational ideas. Calculus is only a microcosm of the complete idea graph of mathematics.
 
 <Aside collapse={false}>
-    If you disagree with my idea graph interpretation so far, please let me know; I would love an introduction to another perspective.
+    If you disagree with my idea graph interpretation so far, I have intentionally kept the explanation minimal. The later sections provide more detail when needed as they flesh out the HULL framework.
 </Aside>
 
 We can finally introduce the HULL framework. The HULL framework addresses the distinction between ideas that relate existing ideas together and ideas that are completely novel, largely isolated from sheer thought. The purpose of the HULL framework is twofold: it categorizes problems by the types of new ideas required to solve it, and it classifies problem solvers by their capability to solve these problems. The HULL framework defines every problem to be in one of three categories: HULL, CHULL, or NHULL[^analogue]. We will discuss the classification of capability later.
@@ -50,7 +50,13 @@ I implied that we have to solve a problem before we can categorize it. Indeed; o
 
 ## CHULL
 
-A problem is stated to be in CHULL its *first known solution* cannot be solved using strictly the known ideas in literature, and it requires introducing an unknown idea based on existing idea(s) from literature
+A problem is stated to be in CHULL if its *first known solution* introduces a previously unknown idea based on existing ideas from literature
+
+I also implied that problems are classified by their solutions. We will bring this up in the following section.
+
+cannot be strictly solved using known ideas in literature, and it 
+
+- I have no singular definition of an idea, as any definition of an idea is congruent with the HULL framework; perhaps I should be more clear about this.
 
 more exposition
 
@@ -59,6 +65,7 @@ more exposition
 I have purposefully deferred this explanation until now to avoid introducing too many concepts too quickly.
 it's not going to be euclidean, which means a straight line between two points on the hull does not actually represent a linear interpolation of ideas
 
+- HULL problems 
 - I argue that every single problem outside of the hull regardless of how close it is to the hull belongs in NHULL. are transformers doomed to forever only answer within the current realm of knowledge or will there be some runaway growth of knowledge as a function of computing power
 - AI: An undiscovered path from older ideas doesn't count, and that is a feature. 
 - I hope the time component is fairly intuitive: a problem that used to be hard 200 years ago could be trivial today.
@@ -89,9 +96,10 @@ a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if
 
 # What makes an idea "new"?
 
+- Any granularity of idea is congruent with the HULL framework. 
 - how do you define what belongs on the convex hull? What is stopping me from claiming all of ZFC mathematics is within the capability of an LLM?
 - saying that "all of math is accessible because it can be composed of axioms" may be true but is not the way humans or even LLMs think about mathematics. "may be true" meaning that, sure, there is probably some undiscovered infinitely complicated machine that can take any math problem and decompose it into the minimal set of axioms required to prove it, but this is just not how we do math
-- AI: I treat every edge as irreducible: it joins two ideas with no third idea in between. Suppose instead that an edge could be made of smaller edges. Those could be made of smaller ones, down to single logical inferences. Every proof can be written at that grain, which is what Lean does, and every single inference applies a rule of logic that is already known. Every proof would then be a path of known edges, so every theorem with a proof would be HULL, Cantor's included.
+- AI: I treat every edge as irreducible: it joins two ideas with no third idea in between. Suppose instead that an edge could be made of smaller edges. Those could be made of smaller ones, down to single logical inferences. Every proof can be written at that grain, which is what Lean does, and every single inference applies a rule of logic that is already known.
 - AI: an NHULL problem does not inherently require a lot of time. The two often go together historically, but they come apart in both directions: - Long without being NHULL. A proof can be enormous and still use only moves with precedent, such as a huge case check. The 17 million lines of the Lean proof say nothing about its class. - NHULL without being long. Cantor's diagonal argument is a paragraph. The centuries before it were spent with nobody taking the step, not with anyone working through it.  A program could list every possible Lean proof one character at a time, and it would eventually prove anything provable. An LLM picks its words partly at random, so with enough attempts it too would eventually print any proof. By that logic every solver is NHULL.
 - my reasoning being that in theory I could write a program that literally just bruteforces lean proofs character by character and prove that it can resolve ANY mathematical statement that's decidable under ZFC within finite time
 - AI: That line is your position as I recorded it: "I only care about if time is a function at all." What it means is that time does not define the classes. A path's class depends on what kind of step it needs (one with precedent, one built from existing ideas, or one that overturns an assumption), not on how long the step took to find.
@@ -103,9 +111,8 @@ a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if
 
 ## Classification of capability
 
-i think the first ever copilot model was definitely HULL
-it didnt have reasoning and it was literally an autocomplete engine
-
+- i think the first ever copilot model was definitely HULL
+- 
 - I propose the following hierarchy: NHULL > CHULL > HULL. This represents the level of capability: if the transformer architecture is in NHULL, then it can solve all NHULL, CHULL, and HULL problems (I define this to be everything); if the transformer architecture is in CHULL, then it can solve all CHULL and HULL problems; if the transformer architecture is in HULL, then it can only solve all HULL problems.
 - Lean and Z3 sit squarely in HULL
 - humans are NHULL
@@ -117,6 +124,7 @@ it didnt have reasoning and it was literally an autocomplete engine
 - we cannot disprove it
 - I do not claim LLMs are at least CHULL because
 - I will make no conclusions in my article
+- If you agree the ideas in my article, I would love to hear about your arguments for if LLMs are CHULL or NHULL
 - I simply just want to develop a better way to classify the capabilities of an LLM
 
 Until next time!
