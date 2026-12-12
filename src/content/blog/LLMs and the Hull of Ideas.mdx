@@ -34,7 +34,7 @@ We can finally introduce the HULL framework. The HULL framework addresses the di
 
 [^analogue]: The naming of these categorizes is an analogue to [P vs NP](https://en.wikipedia.org/wiki/P_versus_NP_problem), but note that the HULL framework is very different to complexity theory.
 
-The categorization of each problem is perhaps unsatisfying: it is, at worst, temporal and probabilistic. We can only make a convincing argument about which category a problem belongs to, and that argument may only be applicable to its point of time. With that, we can explain what each of these categories mean.
+The categorization of each problem is perhaps unsatisfying: it can be temporal and probabilistic. We can only make a convincing argument about which category a problem belongs to, and that argument may only be applicable to its point of time. With that, we can explain what each of these categories mean.
 
 ## HULL
 
@@ -54,12 +54,12 @@ CHULL stands for [convex hull](https://en.wikipedia.org/wiki/Convex_hull). You c
 
 <Typst code={IdeaGraph} inputs={{ state: "2" }} scale={0.923} />
 
-A problem is stated to be in CHULL if *any known solution* introduces either a previously unknown idea derived from known ideas in literature or an unknown connection between two known ideas, and it is not in HULL.
+A problem is stated to be in CHULL if *any known solution* introduces a previously unknown idea derived from known ideas in literature, and the problem is not already in HULL.
 
+- or an unknown connection between two known ideas
 - it's not going to be euclidean, which means a straight line between two points on the hull does not actually represent a linear interpolation of ideas. it merely represents an abstract connection between two ideas.
 - The ideas introduced in a solution CHULL problem are immediately 
 - This is one reason why the categorization of a problem is temporal: a problem that used to be hard 200 years ago could be trivial today.
-
 - the underlying representation itself is a graph of a ideas; the above is the only purpose of the convex hull
 - The distance between any two nodes is . This implies that each node belongs in a higher dimension
 - largely arbitrary and relative
@@ -71,6 +71,7 @@ a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if
 
 <Typst code={IdeaGraph} inputs={{ state: "3" }} scale={0.923} />
 
+- or an unknown connection between two known ideas
 - I argue that every single problem outside of the hull regardless of how close it is to the hull belongs in NHULL. are transformers doomed to forever only answer within the current realm of knowledge or will there be some runaway growth of knowledge as a function of computing power
 - AI: An undiscovered path from older ideas doesn't count, and tha is a feature. (Say how its technically possible with CHULL but pretty unlikely)
 - something seemingly NHULL could be secretly CHULL but deep into the hull
@@ -116,5 +117,7 @@ a problem is in NHULL if it is neither HULL or CHULL. There is no way to know if
 - I will make no conclusions in my article
 - If you agree the ideas in my article, I would love to hear about your arguments for if LLMs are CHULL or NHULL
 - I simply just want to develop a better way to classify the capabilities of an LLM
+- I am in no means any a professional; I am an undergraduate student attending a university, and I'm not even majoring in math.
+- discovered serediptdiously
 
 Until next time!
